@@ -1,0 +1,33 @@
+{
+  "name": "@phantom/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:coverage": "hardhat coverage",
+    "deploy": "hardhat run scripts/deploy.ts",
+    "deploy:testnet": "hardhat run scripts/deploy-testnet.ts --network sepolia",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "node": "hardhat node",
+    "clean": "hardhat clean && rm -rf artifacts cache typechain-types",
+    "lint": "solhint 'src/**/*.sol'",
+    "verify": "hardhat run scripts/verify-contracts.ts"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts-upgradeable": "^5.0.0",
+    "@openzeppelin/hardhat-upgrades": "^3.0.0",
+    "@types/chai": "^4.3.0",
+    "chai": "^4.4.0",
+    "circom_tester": "^0.0.19",
+    "circomlib": "^2.0.5",
+    "ethers": "^6.13.0",
+    "hardhat": "^2.22.0",
+    "snarkjs": "^0.7.6",
+    "solhint": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.5.0"
+  }
+}

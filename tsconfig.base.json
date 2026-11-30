@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "paths": {
+      "@phantom/crypto": ["shared/crypto-lib/src"],
+      "@phantom/types": ["shared/types/src"],
+      "@phantom/constants": ["shared/constants/src"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

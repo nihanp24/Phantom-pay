@@ -1,0 +1,85 @@
+# 📄 docker-compose.yml
+
+version: '3.9'
+
+services:
+  # ======= BACKEND API =======
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../infrastructure/docker/backend.Dockerfile
+      target: development
+    ports:
+      - "3000:3000"
+      - "3001:3001" # WebSocket for NFC events
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DATABASE_URL=postgresql://phantom:phantom_dev_pass@postgres:5432/phantom_pay
+      - REDIS_URL=redis://redis:6379
+      - BLOCKCHAIN_RPC_URL=http://hardhat:8545
+      - JWT_SECRET=dev-jwt-secret-change-in-production
+      - ENCRYPTION_KEY=dev-encryption-key-32-bytes-long!
+    volumes:
+      - ./backend/src:/app/src
+      - /app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      hardhat:
+        condition: service_started
+    networks:
+      - phantom-network
+
+  # ======= DATABASE =======
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=phantom_pay
+      - POSTGRES_USER=phantom
+      - POSTGRES_PASSWORD=phantom_dev_pass
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phantom"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - phantom-network
+
+  # ======= CACHE =======
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - phantom-network
+
+  # ======= LOCAL BLOCKCHAIN =======
+  hardhat:
+    build:
+      context: ./contracts
+      dockerfile: ../infrastructure/docker/hardhat.Dockerfile
+    ports:
+      - "8545:8545"
+    networks:
+      - phantom-network
+
+networks:
+  phantom-network:
+    driver: bridge
+
+volumes:
+  postgres-data:

@@ -1,0 +1,48 @@
+{
+  "name": "phantom-pay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ultra-secure NFC payment platform with ZK privacy",
+  "author": "Phantom Pay Team",
+  "license": "MIT",
+  "workspaces": [
+    "contracts",
+    "backend",
+    "shared/*"
+  ],
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "contracts:compile": "turbo run compile --filter=contracts",
+    "contracts:test": "turbo run test --filter=contracts",
+    "contracts:deploy:testnet": "turbo run deploy:testnet --filter=contracts",
+    "circuits:compile": "bash scripts/compile-circuits.sh",
+    "backend:dev": "turbo run dev --filter=backend",
+    "backend:build": "turbo run build --filter=backend",
+    "mobile:ios": "turbo run ios --filter=mobile",
+    "mobile:android": "turbo run android --filter=mobile",
+    "security:check": "bash scripts/security-check.sh"
+  },
+  "devDependencies": {
+    "turbo": "^2.1.0",
+    "typescript": "^5.5.0",
+    "prettier": "^3.3.0",
+    "eslint": "^9.9.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "husky": "^9.1.0",
+    "lint-staged": "^15.2.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": ["eslint --fix", "prettier --write"],
+    "*.sol": ["prettier --write"]
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

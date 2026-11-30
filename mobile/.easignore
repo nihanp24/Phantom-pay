@@ -1,0 +1,10 @@
+node_modules
+.expo
+dist
+*.log
+.git
+android
+ios
+*.apk
+*.ipa
+*.tar.gz
